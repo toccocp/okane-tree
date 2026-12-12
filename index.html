@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="おかねのき">
-<meta name="theme-color" content="#F2EEFF">
+<meta name="theme-color" content="#E6F4FC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -20,6 +20,14 @@
   --use:#FF8FB1; --use-bg:#FFEFF4; --keep:#E0A32B; --keep-bg:#FFF6E6;
   --grow:#4FC98D; --grow-bg:#E9FAF1; --nisa:#7BA9F0; --nisa-bg:#EDF3FE;
   --accent:#6C4DAA; --shadow:0 3px 0 rgba(108,77,170,.13);
+  --field:#FBFAFF; --tint:#FBF8FF; --mask:rgba(74,58,92,.45); --glow:rgba(108,77,170,.4);
+  --school:#8C6CDB; --school-bg:#EEE7FD;
+}
+/* 親用も子ども用も水色と青 */
+:root{
+  --bg:#E6F4FC; --ink:#2E4A5E; --ink-soft:#6F8CA2; --line:#CFE4F3;
+  --accent:#2F80C4; --shadow:0 3px 0 rgba(47,128,196,.14);
+  --field:#F7FBFE; --tint:#F2F9FE; --mask:rgba(30,62,92,.45); --glow:rgba(47,128,196,.4);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg)}
@@ -53,10 +61,10 @@ body{font-family:'Zen Maru Gothic',sans-serif;color:var(--ink);line-height:1.7;f
 .j-use .jar-ico{background:var(--use-bg)} .j-use .jar-v{color:var(--use)}
 .j-keep .jar-ico{background:var(--keep-bg)} .j-keep .jar-v{color:var(--keep)}
 .j-grow .jar-ico{background:var(--grow-bg)} .j-grow .jar-v{color:var(--grow)}
-.j-school .jar-ico{background:var(--keep-bg)} .j-school .jar-v{color:var(--keep)} .b-school{background:var(--keep)}
+.j-school .jar-ico{background:var(--school-bg)} .j-school .jar-v{color:var(--school)} .b-school{background:var(--school)}
 .j-memo .jar-ico{background:var(--bg)}
 .inrow{display:flex;gap:7px;margin-top:9px}
-.inrow input{flex:1;min-width:0;border:2px solid var(--line);border-radius:13px;padding:9px 10px;font-family:'Zen Maru Gothic';font-size:16px;color:var(--ink);background:#FBFAFF}
+.inrow input{flex:1;min-width:0;border:2px solid var(--line);border-radius:13px;padding:9px 10px;font-family:'Zen Maru Gothic';font-size:16px;color:var(--ink);background:var(--field)}
 .inrow .btn{flex:none;padding:9px 14px}
 .satei-box{background:var(--bg);border-radius:14px;padding:10px 11px;margin-top:10px;font-size:13.5px}
 .satei-box .decided{font-size:12.5px;margin-top:8px}
@@ -77,8 +85,11 @@ body{font-family:'Zen Maru Gothic',sans-serif;color:var(--ink);line-height:1.7;f
 .g-btn button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;font-family:'Zen Maru Gothic';font-weight:700;font-size:12px;color:var(--ink-soft);cursor:pointer}
 .today{font-size:13px;margin-top:4px;color:#2E7A56;font-weight:700}
 .today b{font-size:17px}
+.next{display:flex;align-items:center;gap:8px}
+.next>span{flex:1;min-width:0}
+.rulebtn{flex:none;background:var(--accent);color:#fff;text-decoration:none;border-radius:12px;padding:6px 11px;font-size:12.5px;font-weight:700;white-space:nowrap}
 .free{font-size:12px;color:var(--ink-soft);margin-top:11px;text-align:right}
-.sheet .inrow input{background:#FBFAFF}
+.sheet .inrow input{background:var(--field)}
 .j-nisa .jar-ico{background:var(--nisa-bg)} .j-nisa .jar-v{color:var(--nisa)}
 .btnrow{display:flex;gap:7px;margin-top:11px}
 .btn{flex:1;border:none;border-radius:13px;padding:9px 4px;font-family:'Zen Maru Gothic';
@@ -120,7 +131,7 @@ body{font-family:'Zen Maru Gothic',sans-serif;color:var(--ink);line-height:1.7;f
 .foot{text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center}
 .foot button{background:none;border:none;color:var(--ink-soft);font-family:'Zen Maru Gothic';
   font-size:12.5px;cursor:pointer;text-decoration:underline;padding:6px 10px}
-.mask{position:fixed;inset:0;background:rgba(74,58,92,.45);display:none;align-items:flex-end;
+.mask{position:fixed;inset:0;background:var(--mask);display:none;align-items:flex-end;
   justify-content:center;z-index:50}
 .mask.on{display:flex}
 .sheet{background:#fff;width:100%;max-width:460px;border-radius:26px 26px 0 0;
@@ -131,9 +142,9 @@ body{font-family:'Zen Maru Gothic',sans-serif;color:var(--ink);line-height:1.7;f
 .sheet h2{font-size:17px;font-weight:700;margin-bottom:3px}
 .sheet .hint{font-size:12.5px;color:var(--ink-soft);margin-bottom:14px;line-height:1.6}
 .sheet input[type=number]{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;
-  font-family:'M PLUS Rounded 1c';font-weight:700;font-size:22px;color:var(--ink);text-align:center;background:#FBFAFF}
+  font-family:'M PLUS Rounded 1c';font-weight:700;font-size:22px;color:var(--ink);text-align:center;background:var(--field)}
 .sheet input[type=text]{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 14px;
-  font-family:'Zen Maru Gothic';font-weight:500;font-size:15px;color:var(--ink);background:#FBFAFF}
+  font-family:'Zen Maru Gothic';font-weight:500;font-size:15px;color:var(--ink);background:var(--field)}
 .sheet input:focus{outline:none;border-color:var(--accent)}
 .lbl{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin:14px 0 5px}
 .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -155,11 +166,11 @@ body{font-family:'Zen Maru Gothic',sans-serif;color:var(--ink);line-height:1.7;f
 .seg{display:flex;gap:6px;flex:1}
 .seg button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 2px;
   font-family:'Zen Maru Gothic';font-weight:700;font-size:12.5px;color:var(--ink-soft);cursor:pointer}
-.seg button.on{border-color:var(--accent);color:var(--accent);background:#FBF8FF}
+.seg button.on{border-color:var(--accent);color:var(--accent);background:var(--tint)}
 .tabs{display:flex;gap:7px;margin-bottom:14px}
 .tabs button{flex:1;border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 4px;
   font-family:'Zen Maru Gothic';font-weight:700;font-size:13.5px;color:var(--ink-soft);cursor:pointer}
-.tabs button.on{border-color:var(--accent);color:var(--accent);background:#FBF8FF}
+.tabs button.on{border-color:var(--accent);color:var(--accent);background:var(--tint)}
 .log-item{display:flex;align-items:flex-start;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
 .log-item .lg-d{font-size:11px;color:var(--ink-soft);width:44px;flex:none;padding-top:3px;
   font-family:'M PLUS Rounded 1c';font-weight:700}
@@ -183,7 +194,7 @@ body{font-family:'Zen Maru Gothic',sans-serif;color:var(--ink);line-height:1.7;f
   font-size:13px;line-height:1.65;color:#2E7A56}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(70px);
   background:var(--accent);color:#fff;padding:11px 22px;border-radius:999px;font-weight:700;
-  font-size:13.5px;z-index:80;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 6px 18px rgba(108,77,170,.4)}
+  font-size:13.5px;z-index:80;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 6px 18px var(--glow)}
 .toast.on{transform:translateX(-50%);opacity:1}
 .spin{display:inline-block;width:13px;height:13px;border:2.5px solid rgba(255,255,255,.4);
   border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
@@ -195,7 +206,7 @@ body{font-family:'Zen Maru Gothic',sans-serif;color:var(--ink);line-height:1.7;f
 .mark svg{width:14px;height:14px;vertical-align:-2px}
 .rate button.on{border-color:var(--use);background:var(--use-bg);color:#D6456F;font-weight:700}
 .mark{font-size:12.5px;color:#D6456F;font-weight:700}
-.sheet input[type=date],.sheet select{width:100%;border:2px solid var(--line);border-radius:14px;padding:9px 12px;font-family:'Zen Maru Gothic';font-size:15px;color:var(--ink);background:#FBFAFF}
+.sheet input[type=date],.sheet select{width:100%;border:2px solid var(--line);border-radius:14px;padding:9px 12px;font-family:'Zen Maru Gothic';font-size:15px;color:var(--ink);background:var(--field)}
 .sync{text-align:center;font-size:11.5px;color:var(--ink-soft);margin-top:8px}
 </style>
 </head>
@@ -685,9 +696,10 @@ function schoolHTML(k){
 }
 
 function nextHTML(k){
-  if(!k.birthday) return `<div class="next">🎂 ${t("noBirth")}</div>`;
-  const n=nextPay(k); if(!n) return "";
-  return `<div class="next">📅 ${t("nextPay")}　<b>${md(n.date)}　¥${yen(n.amt)}</b></div>`;
+  const rule=`<a class="rulebtn" href="yakusoku.html">📖 ${M?"約束":"やくそく"}</a>`;
+  if(!k.birthday) return `<div class="next"><span>🎂 ${t("noBirth")}</span>${rule}</div>`;
+  const n=nextPay(k);
+  return `<div class="next"><span>📅 ${t("nextPay")}　${n?`<b>${md(n.date)}　¥${yen(n.amt)}</b>`:""}</span>${rule}</div>`;
 }
 
 
@@ -778,7 +790,13 @@ function chart(h){
 }
 
 /* ================= びょうが ================= */
+function paintRole(){
+  const parent=!isKid();
+  document.documentElement.classList.toggle("parent", parent);
+  const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content = "#E6F4FC";
+}
 function render(){
+  paintRole();
   M = S.kids[cur].kanji ? 1 : 0;
   document.getElementById("kidtabs").innerHTML = S.kids.map((k,i)=>
     `<button class="kidtab ${i===cur?"on":""}" data-kid="${i}"><span class="av">${k.emoji}</span>${k.name}</button>`).join("");

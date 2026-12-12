@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#E6F4FC">
+<title>おこづかいの やくそく</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E6F4FC; --card:#FFFFFF; --ink:#2E4A5E; --ink-soft:#6F8CA2; --line:#CFE4F3;
+  --use:#FF8FB1; --use-bg:#FFEFF4; --keep:#E0A32B; --keep-bg:#FFF6E6;
+  --grow:#4FC98D; --grow-bg:#E9FAF1; --nisa:#7BA9F0; --nisa-bg:#EDF3FE;
+  --school:#8C6CDB; --school-bg:#EEE7FD;
+  --accent:#2F80C4; --shadow:0 3px 0 rgba(47,128,196,.14); --tint:#F2F9FE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Zen Maru Gothic',sans-serif;color:var(--ink);background:var(--bg);
+  line-height:1.8;font-size:16px;padding:16px 12px 40px}
+.wrap{max-width:480px;margin:0 auto}
+h1{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:24px;text-align:center;color:var(--accent);line-height:1.4}
+.sub{text-align:center;color:var(--ink-soft);font-size:13px;margin:2px 0 16px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px 16px 14px;margin-bottom:14px}
+h2{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:18px;line-height:1.45;margin-bottom:10px;display:flex;gap:8px;align-items:flex-start}
+h2 .ic{font-size:22px;line-height:1.2}
+p+p{margin-top:8px}
+b,.em{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800}
+.em{color:#D6456F}
+ol.four{list-style:none;counter-reset:n}
+ol.four li{counter-increment:n;position:relative;padding:8px 10px 8px 42px;background:var(--tint);border-radius:14px;margin-bottom:6px}
+ol.four li::before{content:counter(n);position:absolute;left:10px;top:9px;width:24px;height:24px;border-radius:50%;
+  background:var(--accent);color:#fff;font-family:'M PLUS Rounded 1c';font-weight:800;font-size:14px;line-height:24px;text-align:center}
+.no{padding:10px 12px;background:var(--tint);border-radius:14px;margin-bottom:8px}
+.no .why{display:block;color:var(--ink-soft);font-size:15px;margin-top:2px}
+.who{border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.who h3{font-family:'M PLUS Rounded 1c';font-weight:800;font-size:16px;margin-bottom:4px}
+.who ul{padding-left:1.2em}
+.who.me{background:var(--use-bg)} .who.me h3{color:#D6456F}
+.who.home{background:var(--nisa-bg)} .who.home h3{color:#3C78C9}
+.who.half{background:var(--keep-bg)} .who.half h3{color:#B57D12}
+.hint{border:2px dashed var(--line);border-radius:14px;padding:10px 12px;margin-top:4px}
+.box{border-radius:14px;padding:10px 12px;margin-bottom:8px;border-left:6px solid}
+.box h3{font-family:'M PLUS Rounded 1c';font-weight:800;font-size:16px;margin-bottom:2px}
+.box.use{background:var(--use-bg);border-color:var(--use)}
+.box.school{background:var(--school-bg);border-color:var(--school)}
+.box.keep{background:var(--keep-bg);border-color:var(--keep)}
+.box.grow{background:var(--grow-bg);border-color:var(--grow)}
+.box.nisa{background:var(--nisa-bg);border-color:var(--nisa)}
+ul.plain{padding-left:1.2em}
+.back{display:inline-block;margin-bottom:8px;color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;background:#fff;border-radius:12px;padding:6px 12px;box-shadow:var(--shadow)}
+ul.plain li+li{margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← おかねのきに もどる</a>
+
+<h1>おこづかいの やくそく</h1>
+<div class="sub">2027年1月から</div>
+
+<section class="card">
+  <h2><span class="ic">💰</span>もらえるお金</h2>
+  <p>毎週金曜日に<b>「年齢×100円」</b>がもらえる。<br>（10歳は1,000円、6歳は600円）</p>
+  <p>月に1回のおこづかい会議のあと、<br><span class="em">ボーナス（おこづかいが増える！）</span>がもらえるかも。</p>
+</section>
+
+<section class="card">
+  <h2><span class="ic">⭐</span>ボーナスがもらえる4つ</h2>
+  <ol class="four">
+    <li>人をとっても喜ばせた</li>
+    <li>人の困りごとをなくした</li>
+    <li>初めてのことに思い切って挑戦した</li>
+    <li>未来の自分のために頑張った<br>（続けてることがある）</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2><span class="ic">🙅</span>増えないこと</h2>
+  <div class="no"><b>自分の洗濯物をたたむ、食器を運ぶ</b>
+    <span class="why">→ 自分のことをするのは当たり前のことだから</span></div>
+  <div class="no"><b>お父さん・お母さんの具合が悪い時のお手伝い</b>
+    <span class="why">→ 一緒に暮らす人と助け合うのはお互い様だから</span></div>
+  <div class="no"><b>テストの点数</b>
+    <span class="why">→ 100点より毎日コツコツ勉強したり、ていねいに宿題したりするほうがすごい。</span>
+    <span class="why">100点よりも、100点を取るためにがんばったことを評価します</span></div>
+</section>
+
+<section class="card">
+  <h2><span class="ic">🧾</span>だれが払う？</h2>
+  <div class="who me"><h3>自分</h3>
+    <ul>
+      <li>鉛筆・消しゴム・ノート</li>
+      <li>使って減った絵の具やのり</li>
+      <li>ふつうより高い服や靴（ふつうとの差の分）</li>
+      <li>自分で選んだサブスク</li>
+      <li>遊びに行く電車代</li>
+      <li>旅行のおみやげ</li>
+      <li>バレンタイン・年賀状</li>
+    </ul></div>
+  <div class="who home"><h3>おうち</h3>
+    <ul>
+      <li>習い事とその道具</li>
+      <li>塾</li>
+      <li>学校が決めた道具セット</li>
+      <li>小さくなった体操服や帽子</li>
+      <li>自分から欲しいと言った勉強のドリル</li>
+    </ul></div>
+  <div class="who half"><h3>半分ずつ</h3>
+    <ul><li>本（内容によるから相談してみて！）</li></ul></div>
+  <div class="hint">迷った時は<br>
+    <b>「前もって必要になることがわかっていて、大事に使ったり工夫したりすれば安くできる物？」</b><br>
+    → はいなら<b>自分</b>、いいえなら<b>おうち</b>。</div>
+</section>
+
+<section class="card">
+  <h2><span class="ic">🏦</span>お金の置き場所</h2>
+  <div class="box use"><h3>使うお金</h3>
+    <p>お菓子や遊びや投資に</p></div>
+  <div class="box school"><h3>学校のものを買うお金</h3>
+    <p>学校のものを買おう</p></div>
+  <div class="box keep"><h3>とっておくお金</h3>
+    <p>欲しい物のために貯める</p></div>
+  <div class="box grow"><h3>育てるお金</h3>
+    <p>毎週おこづかいの5分の1が自動で入る。</p>
+    <p>1年で5%、毎日少しずつ増える。</p>
+    <p>使えるのは夏休みに1回と12月に1回だけ。</p>
+    <p>使わないでこどもNISAで投資することもできる。</p></div>
+  <div class="box nisa"><h3>こどもNISA</h3>
+    <p>お年玉や人からもらった大きなお金はここに入れる。</p>
+    <p>増えたり減ったりするけど、長〜く待つと一番増える場所。</p>
+    <p>一人暮らしするときにわたすよ。</p></div>
+</section>
+
+<section class="card">
+  <h2><span class="ic">⏳</span>本当に必要なものを選んで買い物するコツ</h2>
+  <p>欲しいものがあったら、すぐに買わずに<b>1ヶ月待つ</b>。</p>
+  <p>1ヶ月経ってもまだ欲しかったら、それは本当に買ったほうがいいものかも。</p>
+</section>
+
+<section class="card">
+  <h2><span class="ic">🚫</span>してはいけないこと</h2>
+  <ul class="plain">
+    <li>お金や物の貸し借り</li>
+    <li>おごる・おごってもらう</li>
+    <li>ゲームの課金</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2><span class="ic">🎂</span>誕生日プレゼント</h2>
+  <p><b>「年齢×500円」</b>まで。<br>（10歳になる誕生日なら5,000円）</p>
+  <p>前借りはできない。</p>
+  <p>足りなければ自分のおこづかいを足して買おう。</p>
+</section>
+
+<section class="card">
+  <h2><span class="ic">📅</span>毎年12月には新しい年のお金の使い方を決めよう</h2>
+  <ul class="plain">
+    <li>学校のものを買うのにいくら掛かりそう？</li>
+    <li>旅行のお土産は何を買いたい？</li>
+    <li>新しく発売されるゲームや本のためにいくら貯めておく？</li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>
