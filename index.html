@@ -80,6 +80,11 @@ body{font-family:'Zen Maru Gothic',sans-serif;color:var(--ink);line-height:1.7;f
 .goal i em{display:block;height:100%;background:var(--keep)}
 .goal.done{background:#EEECF2}
 .goal.done .g-body{opacity:.45}
+.picks{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px}
+.pick{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.pick b{display:block;font-size:14.5px;line-height:1.4}
+.pick span{display:block;font-size:12px;color:var(--ink-soft)}
+.pick:active{border-color:var(--keep);background:var(--keep-bg)}
 .recheck{flex:1;font-size:11.5px;color:#D6456F;font-weight:700;align-self:center}
 .g-btn{display:flex;gap:6px;justify-content:flex-end;margin-top:7px}
 .g-btn button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;font-family:'Zen Maru Gothic';font-weight:700;font-size:12px;color:var(--ink-soft);cursor:pointer}
@@ -1045,11 +1050,7 @@ document.addEventListener("click", async e=>{
     check:v=> v>k.use ? t("short") : null,
     run:(v,m,c)=>{ k.use-=v; addLog(k,"use-out",v,m,c); }});
 
-  if(a==="keep-in") amountSheet({
-    title:A("とっておく おかねに いれる","とっておくお金に入れる"), ok:t("bIn"), done:t("done"), memo:true,
-    hint:A("そとから もらった おかねを ちょくせつ ためる とき。","外からもらったお金を直接ためる時。"),
-    preview:v=>`${t("keepNm")}　<b>¥${yen(k.keep)}</b> → <b>¥${yen(k.keep+v)}</b>`,
-    run:(v,m,c)=>{ k.keep+=v; addLog(k,"keep-in",v,m,c); }});
+  if(a==="keep-in"){ keepPick(k,"in"); return; }
 
   if(a==="keep-out") amountSheet({
     title:A("とっておく おかねを つかう","とっておくお金を使う"), ok:t("bOut"), done:t("done"), memo:true, chips:true,
@@ -1058,14 +1059,7 @@ document.addEventListener("click", async e=>{
     check:v=> v>k.keep ? t("short") : null,
     run:(v,m,c)=>{ k.keep-=v; addLog(k,"keep-out",v,m,c); }});
 
-  if(a==="to-keep") amountSheet({
-    title:A("とっておく おかねへ うつす","とっておくお金へ移す"), ok:A("うつす","移す"), done:t("done"), memo:true,
-    hint:A("ぜったい つかわないで のこす ぶん。1かいで りょうほう うごきます。",
-           "絶対使わないで残す分。1回で両方動きます。"),
-    preview:v=>`${t("useNm")}　<b>¥${yen(k.use)}</b> → <b>¥${yen(k.use-v)}</b><br>
-      ${t("keepNm")}　<b>¥${yen(k.keep)}</b> → <b>¥${yen(k.keep+v)}</b>`,
-    check:v=> v>k.use ? t("short") : null,
-    run:(v,m,c)=>{ k.use-=v; k.keep+=v; addLog(k,"move-keep",v,m,c); }});
+  if(a==="to-keep"){ keepPick(k,"move"); return; }
 
   if(a==="to-use") amountSheet({
     title:A("つかう おかねへ もどす","使うお金へ戻す"), ok:A("もどす","戻す"), done:t("done"), memo:true,
@@ -1107,6 +1101,43 @@ document.addEventListener("click", async e=>{
   if(a==="nav") openNav(null, false);
 });
 
+
+/* とっておくお金：先に項目を選び、次に金額を入れる */
+function keepGoals(k){
+  const A=(kj,ja)=>M?kj:ja;
+  return [{id:"next", o:k.next, name:A("来年の学校のものを買うお金","らいねんの がっこうの ものを かう おかね")}]
+    .concat(k.items.filter(i=>!i.used).map(i=>({id:i.id, o:i, name:i.name})))
+    .concat([{id:"free", o:null, name:A("分けていないお金","わけて いない おかね")}]);
+}
+function keepPick(k, mode){
+  const A=(kj,ja)=>M?kj:ja, gs=keepGoals(k);
+  const title = mode==="in" ? A("とっておくお金に入れる","とっておく おかねに いれる") : A("とっておくお金へ移す","とっておく おかねへ うつす");
+  open(`<h2>${title}</h2><div class="hint">${A("どの項目に入れますか？","どれに いれる？")}</div>
+    <div class="picks">${gs.map(g=>`<button class="pick" data-g="${g.id}"><b>${esc(g.name)}</b><span>${
+      g.o ? (g.o.target ? `¥${yen(g.o.saved)} ／ ¥${yen(g.o.target)}` : `¥${yen(g.o.saved)}（${A("目標はまだです","もくひょうは まだです")}）`)
+          : `¥${yen(k.keep)}・${A("目的を決めずに貯める","もくてきを きめずに ためる")}`}</span></button>`).join("")}</div>
+    <div class="btnrow"><button class="btn ghost" id="cancel">${t("cancel")}</button></div>`);
+  document.getElementById("cancel").addEventListener("click", close);
+  sheet.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>keepAmount(k, mode, gs.find(g=>g.id===b.dataset.g))));
+}
+function keepAmount(k, mode, g){
+  const A=(kj,ja)=>M?kj:ja;
+  const cur = () => g.o ? g.o.saved : k.keep;
+  const add = v => { if(g.o) g.o.saved+=v; else k.keep+=v; };
+  const line = v => `${esc(g.name)}　<b>¥${yen(cur())}</b> → <b>¥${yen(cur()+v)}</b>`;
+  const tag = l => { if(g.o) l.g=g.id; if(!l.memo) l.memo=g.name; };
+  if(mode==="in") amountSheet({
+    title:esc(g.name)+A(" に入れる"," に いれる"), ok:t("bIn"), done:t("done"), memo:true,
+    hint:A("外からもらったお金を直接ためる時。","そとから もらった おかねを ちょくせつ ためる とき。"),
+    preview:line,
+    run:(v,m,c)=>{ add(v); addLog(k,"keep-in",v,m,c); tag(k.log[0]); }});
+  else amountSheet({
+    title:esc(g.name)+A(" へ移す"," へ うつす"), ok:A("移す","うつす"), done:t("done"), memo:true,
+    hint:A("使うお金から移します。1回で両方動きます。","つかう おかねから うつします。1かいで りょうほう うごきます。"),
+    preview:v=>`${t("useNm")}　<b>¥${yen(k.use)}</b> → <b>¥${yen(k.use-v)}</b><br>${line(v)}`,
+    check:v=> v>k.use ? t("short") : null,
+    run:(v,m,c)=>{ k.use-=v; add(v); addLog(k,"move-keep",v,m,c); tag(k.log[0]); }});
+}
 
 function itemSheet(k){
   open(`<h2>項目を追加</h2><div class="hint">期限までに貯まるよう、毎週おこづかいから自動で移します。</div>
@@ -1217,11 +1248,19 @@ function nisaSyncSheet(){
 /* 手で入れた記録だけ取り消せる（自動のおこづかい・引き出し・年の切りかえは対象外） */
 const UNDO_KINDS = ["use-in","use-out","keep-in","keep-out","move-keep","move-use","grow-in","pay-satei","otoshidama","nisa-in","school-in","school-out"];
 const itemOfLog = (k,l) => k.items.find(i=>i.used && i.used.logT===l.t);
-const canUndo = (k,l) => UNDO_KINDS.includes(l.kind) && !itemOfLog(k,l);
+const goalOfLog = (k,l) => !l.g ? null : l.g==="next" ? k.next : (k.items.find(i=>i.id===l.g && !i.used) || false);
+const canUndo = (k,l) => UNDO_KINDS.includes(l.kind) && !itemOfLog(k,l) && goalOfLog(k,l)!==false;
 function undoLog(k,l){
   const a=l.amt, nisaU = l.u!==undefined ? l.u : unitsOf(a,S.nav);
   const need = {"use-in":k.use, "pay-satei":k.use, "move-use":k.use, "keep-in":k.keep, "move-keep":k.keep,
     "school-in":k.school, "grow-in":growVal(k), "otoshidama":nisaVal(k), "nisa-in":nisaVal(k)}[l.kind];
+  const go = goalOfLog(k,l);
+  if(go===false) return false;
+  if(go){                                                /* 項目に入れた分は項目から戻す */
+    if(go.saved<a) return false;
+    go.saved-=a; if(l.kind==="move-keep") k.use+=a;
+    k.log=k.log.filter(x=>x!==l); return true;
+  }
   if(need!==undefined && need+0.5<a) return false;      /* 戻すとマイナスになる */
   switch(l.kind){
     case "use-in": case "pay-satei": k.use-=a; break;
